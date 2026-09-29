@@ -31,8 +31,8 @@ export const reviews = [
     truncated: false,
   },
   {
-    id: "gulraiz-web",
-    name: "Gulraiz Afzal Khan",
+    id: "Bilal-web",
+    name: "Bilal Ahmed",
     role: "Results-Driven Web Developer",
     avatar: "/images/reviews/avatar-4.png",
     quote:
