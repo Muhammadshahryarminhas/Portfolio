@@ -1,0 +1,278 @@
+/* Pricing page — reuses tokens, .circle, .nav-socials, .pill, .foot-row from globals.css */
+.pricing-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0 var(--pad) var(--pad);
+}
+
+.p-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pad) 0;
+  background: linear-gradient(var(--bg) 60%, transparent);
+}
+.p-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.p-back .arrow.up {
+  transform: rotate(180deg);
+}
+
+/* Hero */
+.p-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 30ch);
+  align-items: end;
+  gap: var(--pad);
+  padding: 10vh 0 7vh;
+}
+.p-title {
+  font-size: min(13vw, 20vh);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+.p-title .serif {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  padding-left: 0.6em;
+}
+.p-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.14em;
+}
+.p-line > span {
+  display: inline-block;
+  animation: rise 1.2s var(--ease) both;
+}
+.p-line:nth-child(2) > span {
+  animation-delay: 0.1s;
+}
+.p-intro {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--fg) 75%, transparent);
+  animation: fade 1s var(--ease) 0.4s both;
+}
+@keyframes rise {
+  from { transform: translateY(110%); }
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+/* Plans */
+.p-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.plan {
+  --pb: #151517;
+  --pf: var(--fg);
+  --pm: rgba(244, 244, 239, 0.6);
+  --pl: rgba(244, 244, 239, 0.14);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(22px, 2.4vw, 36px);
+  border-radius: 28px;
+  background: var(--pb);
+  color: var(--pf);
+  animation: fade 1s var(--ease) both;
+  animation-delay: calc(0.5s + var(--i) * 0.12s);
+  transition: transform 0.7s var(--ease);
+}
+.plan:hover {
+  transform: translateY(-6px);
+}
+.plan--featured {
+  --pb: var(--mint);
+  --pf: #04140d;
+  --pm: rgba(4, 20, 13, 0.62);
+  --pl: rgba(4, 20, 13, 0.18);
+}
+.plan-tag {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pm);
+}
+.plan--featured .plan-tag {
+  color: #04140d;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.plan-name {
+  margin-top: 14px;
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.plan-blurb {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--pm);
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pl);
+}
+.plan-price .serif {
+  font-size: clamp(56px, 5.6vw, 92px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.plan-price small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pm);
+}
+.plan-timeline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--pm);
+  margin-top: -10px;
+}
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.plan-list li {
+  display: flex;
+  gap: 10px;
+}
+.plan-list i {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304140d' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.plan--featured .plan-list i {
+  background-color: #04140d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ff5cf' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+}
+.plan-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--pf) 6%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pm);
+}
+.plan-extras li::before {
+  content: "✺ ";
+  color: var(--pf);
+}
+.plan-cta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: 999px;
+  background: var(--pf);
+  color: var(--pb);
+  font-size: 15px;
+  transition: transform 0.5s var(--ease);
+}
+.plan-cta .arrow {
+  width: 20px;
+  height: 20px;
+}
+.plan-cta:hover .arrow {
+  transform: translateX(6px) rotate(-45deg);
+}
+
+/* Footer */
+.p-foot {
+  padding-top: 14vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4vh;
+}
+.p-foot-title {
+  font-size: min(9vw, 14vh);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.p-foot-title em {
+  font-weight: 400;
+}
+.p-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pill--light {
+  border-color: var(--line);
+}
+
+/* Normal cursor on this page */
+.pricing-page,
+.pricing-page a {
+  cursor: auto;
+}
+.pricing-page a {
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .p-hero {
+    grid-template-columns: 1fr;
+    padding-top: 6vh;
+  }
+  .p-title {
+    font-size: 17vw;
+  }
+  .p-plans {
+    grid-template-columns: 1fr;
+  }
+  .p-back {
+    display: none;
+  }
+  .p-foot-title {
+    font-size: 12vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-line > span,
+  .p-intro,
+  .plan {
+    animation: none;
+  }
+}
