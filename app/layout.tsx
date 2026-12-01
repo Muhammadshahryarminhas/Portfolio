@@ -18,9 +18,34 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+// Shown in the browser tab and in link previews (WhatsApp, LinkedIn, Slack, iMessage, X…).
+// The favicon (icon.png, apple-icon.png) and share image (opengraph-image.png) live in /app.
+const TITLE = `${site.first} ${site.last} - Product Designer`;
+const DESCRIPTION = site.intro;
+const SITE_URL = "https://shahryar.website";
+
 export const metadata: Metadata = {
-  title: `${site.first} ${site.last} — ${site.roles.join(", ")}`,
-  description: `Portfolio of ${site.first} ${site.last}. ${site.roles.join(" · ")}.`,
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: TITLE,
+  authors: [{ name: `${site.first} ${site.last}`, url: SITE_URL }],
+  creator: `${site.first} ${site.last}`,
+  keywords: ["Product Designer", "UI/UX Designer", "AI", "SaaS", "Portfolio", `${site.first} ${site.last}`],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: `${site.first} ${site.last}`,
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

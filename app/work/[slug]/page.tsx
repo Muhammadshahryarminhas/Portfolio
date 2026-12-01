@@ -15,9 +15,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return { title: "Case study" };
+  const title = `${study.brand} Case Study - ${site.first} ${site.last}`;
+  const image = study.heroImage.src ? [{ url: study.heroImage.src, alt: study.heroImage.alt }] : undefined;
+  // Sharing a case study link shows that project's own cover
   return {
-    title: `${study.brand} — Case study · ${site.first} ${site.last}`,
+    title,
     description: study.shortDescription,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: {
+      type: "article",
+      url: `/work/${slug}`,
+      siteName: `${site.first} ${site.last}`,
+      title,
+      description: study.shortDescription,
+      images: image,
+    },
+    twitter: { card: "summary_large_image", title, description: study.shortDescription, images: image },
   };
 }
 

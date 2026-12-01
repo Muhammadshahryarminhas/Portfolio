@@ -4,8 +4,23 @@ import { site } from "@/lib/content";
 import "./pricing.css";
 
 export const metadata: Metadata = {
-  title: `Pricing — ${site.first} ${site.last}`,
+  title: `Pricing - ${site.first} ${site.last}`,
   description: "Launch-ready MVP redesigns, a monthly design retainer, or a full-time product designer.",
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    type: "website",
+    url: "/pricing",
+    siteName: `${site.first} ${site.last}`,
+    title: `Pricing - ${site.first} ${site.last}`,
+    description: "Launch-ready MVP redesigns, a monthly design retainer, or a full-time product designer.",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Pricing - ${site.first} ${site.last}`,
+    description: "Launch-ready MVP redesigns, a monthly design retainer, or a full-time product designer.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 function Arrow({ className = "" }: { className?: string }) {
