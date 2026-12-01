@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import Image from "next/image";
 
 /* Deterministic "random" so server and client render the same layout */
 function seeded(seed: number) {
@@ -49,8 +50,8 @@ const SnapsGallery = forwardRef<HTMLElement, Props>(function SnapsGallery(
               } as React.CSSProperties
             }
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.src} alt={`Project snap ${i + 1}`} loading="lazy" decoding="async" />
+            {/* Responsive sizes: phones download a fraction of the full 1400px file */}
+            <Image src={item.src} alt={`Project snap ${i + 1}`} fill sizes="(max-width: 899px) 92vw, 45vw" />
           </figure>
         ))}
       </div>

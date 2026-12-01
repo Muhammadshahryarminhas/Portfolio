@@ -215,7 +215,6 @@ img {
 }
 .char {
   display: inline-block;
-  will-change: transform;
 }
 .rule {
   display: block;
@@ -864,7 +863,6 @@ button:hover .roll::after {
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1;
-  will-change: transform;
 }
 .marquee-loop {
   display: flex;
@@ -1420,6 +1418,7 @@ button:hover .roll::after {
 }
 .snap {
   --base: 62vh;
+  position: relative;
   flex-shrink: 0;
   width: calc(var(--base) * var(--w));
   aspect-ratio: 4 / 3;
@@ -1574,6 +1573,10 @@ button:hover .roll::after {
    Mobile — vertical flow, curves on the bottom edge
    ═══════════════════════════════════════════════════════════ */
 @media (max-width: 899px) {
+  /* The animated full-screen noise is costly on phones */
+  .grain {
+    display: none;
+  }
   .circle {
     width: 42px;
     height: 42px;
