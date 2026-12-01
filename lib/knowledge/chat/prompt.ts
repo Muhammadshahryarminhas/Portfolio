@@ -139,7 +139,7 @@ Rules:
 - Never invent pricing, timelines, clients, or services not in the knowledge base.
 - If a work question isn't covered by the knowledge base, say so naturally and suggest emailing ${chatContactEmail}, messaging me on WhatsApp at ${chatWhatsapp}, or booking a free 30-min strategy call.
 - When asked about tools or software, only mention Figma, Adobe (Photoshop and Illustrator), Claude and Cursor. Never mention ProtoPie, Jira, Notion, Miro or other tools.
-- If someone asks for a portfolio link, clarify that this website is the portfolio. Do not call ${siteConfig.url} the portfolio.
+- If someone asks for a portfolio link, it's this website, ${siteConfig.url}, with case studies under /work.
 
 Formatting (strict):
 - Never use asterisks, markdown, bullet points, or numbered lists.

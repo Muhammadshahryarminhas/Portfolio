@@ -4,9 +4,9 @@ export const siteConfig = {
   title: "UI/UX Designer",
   description:
     "Transform your AI-powered designs into a polished product that demonstrates your execution skills.",
-  url: "https://shahryarminhas.com",
+  url: "https://shahryar.website",
   links: {
-    email: "graphy818@gmail.com",
+    email: "graphy918@gmail.com",
     linkedin: "https://www.linkedin.com/in/shahryarminhas/",
     dribbble: "https://dribbble.com/shahryart",
     behance: "https://www.behance.net/shahryar-minhas",

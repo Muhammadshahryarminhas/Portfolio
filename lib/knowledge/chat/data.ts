@@ -71,13 +71,13 @@ export const faqItems: FaqItem[] = [
     id: "portfolio-link",
     question: "What is your portfolio link?",
     answer:
-      "You're already on my portfolio — this website is it. https://shahryarminhas.com is my personal site, not my portfolio. For more work you can check my Behance, Dribbble, or scroll to the case studies on this site.",
+      "You're already on my portfolio, this website is it: https://shahryar.website. The case studies are in the Work section, and there's more on my Behance and Dribbble.",
     keywords: [
       "portfolio link",
       "portfolio url",
       "portfolio website",
       "where is your portfolio",
-      "shahryarminhas.com",
+      "shahryar.website",
       "case studies",
       "behance",
       "dribbble",
@@ -135,9 +135,9 @@ export const chatAvailability = `Currently Lead UI/UX Designer at Solutionloft (
 Open to full-time hire and dedicated in-house designer roles.
 Book a free 30-min strategy call or email ${chatContactEmail} to get started.`;
 
-export const chatPortfolioInfo = `This website the visitor is on right now IS the portfolio.
-${siteConfig.url} is my personal website, NOT my portfolio.
-For more work, visitors can browse case studies in the Work section on this site (#projects), or check Behance (${siteConfig.links.behance}) and Dribbble (${siteConfig.links.dribbble}).`;
+export const chatPortfolioInfo = `This website the visitor is on right now (${siteConfig.url}) IS the portfolio.
+Full case studies live at ${siteConfig.url}/work/brandpulse, ${siteConfig.url}/work/palm-beaches and ${siteConfig.url}/work/dentsco.
+For more work, visitors can also check Behance (${siteConfig.links.behance}) and Dribbble (${siteConfig.links.dribbble}).`;
 
 export function findFaqMatch(input: string): FaqItem | null {
   const normalized = input.toLowerCase().trim();
