@@ -49,7 +49,7 @@ export const linkedinExperience = [
     highlights: [
       "Lead the design department: mentor junior designers, support developers with handoffs, and run client discovery meetings",
       "Design SaaS and mobile products for AI/ML, Web3, fintech, automotive, NGOs",
-      "Designed AR-based onboarding app for 250K+ employees with admin panel",
+      "Designed AR-based onboarding app for 70,000+ employees with admin panel",
       "Improved UX for an EV charger app, boosting user retention",
     ],
   },

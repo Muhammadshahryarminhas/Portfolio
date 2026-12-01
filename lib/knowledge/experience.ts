@@ -24,7 +24,7 @@ export const experiences: Experience[] = [
       "Designed SaaS and mobile products for industries like AI/ML, Web3, fintech, automotive, NGOs, and more.",
       "Built scalable UX strategies tied to business goals and growth plans.",
       "Ran user research and multiple tests to guide product improvements.",
-      "Designed an AR-based onboarding app for 250K+ employees with an admin panel for content control.",
+      "Designed an AR-based onboarding app for 70,000+ employees with an admin panel for content control.",
       "Improved UX for an EV charger app, making navigation easier and boosting user retention.",
       "Worked with product managers and engineers to define goals and ship user-first solutions.",
     ],

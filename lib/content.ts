@@ -57,7 +57,7 @@ export const site = {
   stats: [
     { value: "6+", label: "Years designing" },
     { value: "20+", label: "Brands trusted me" },
-    { value: "250K+", label: "Employees onboarded" },
+    { value: "70K+", label: "Employees onboarded" },
   ],
   experience: [
     { company: "Solutionloft", role: "Lead UI/UX Designer", years: "2023 — Now" },
