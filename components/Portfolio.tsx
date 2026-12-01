@@ -11,6 +11,7 @@ import Preloader from "./Preloader";
 import Cursor from "./Cursor";
 import Chat from "./Chat";
 import SnapsGallery from "./SnapsGallery";
+import SnapsViewer from "./SnapsViewer";
 import { reviews } from "@/lib/knowledge/reviews";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -134,6 +135,7 @@ export default function Portfolio() {
   const hTween = useRef<gsap.core.Tween | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [snapsOpen, setSnapsOpen] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
 
   /* ── Smooth scroll ─────────────────────────────────────────── */
@@ -170,9 +172,9 @@ export default function Portfolio() {
   useEffect(() => {
     const l = lenisRef.current;
     if (!l) return;
-    if (loaded && !menuOpen) l.start();
+    if (loaded && !menuOpen && !snapsOpen) l.start();
     else l.stop();
-  }, [loaded, menuOpen]);
+  }, [loaded, menuOpen, snapsOpen]);
 
   /* ── Horizontal scroll + scroll-driven animation ──────────── */
   useLayoutEffect(() => {
@@ -214,25 +216,7 @@ export default function Portfolio() {
           });
           hTween.current = ca;
         } else {
-          // Phones: pin the snaps slide and slide its row sideways while scrolling down
-          const gallery = document.getElementById("snaps");
-          const row = gallery?.querySelector<HTMLElement>(".gallery-row");
-          if (gallery && row) {
-            const rowDist = () => Math.max(0, row.scrollWidth - window.innerWidth);
-            gsap.to(row, {
-              x: () => -rowDist(),
-              ease: "none",
-              scrollTrigger: {
-                trigger: gallery,
-                start: "top top",
-                end: () => `+=${rowDist()}`,
-                pin: true,
-                scrub: true,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-          }
+          // Phones: the Snaps slide is hidden; it opens as a gallery from the Work section instead
           ScrollTrigger.create({ start: 0, end: "max", onUpdate: (self) => setProgress(self.progress) });
         }
 
@@ -408,6 +392,10 @@ export default function Portfolio() {
         return;
       }
       const target = id === "index" || id === "home" ? "intro" : id;
+      if (target === "snaps" && window.matchMedia("(max-width: 899px)").matches) {
+        setSnapsOpen(true); // phones show Snaps as a gallery, not a slide
+        return;
+      }
       if (SECTIONS.some((sec) => sec.id === target)) goTo(target, instant);
     };
     // Wait a frame so ScrollTrigger has measured the horizontal track
@@ -432,6 +420,7 @@ export default function Portfolio() {
     <div ref={root} className={`site ${loaded ? "is-loaded" : ""}`}>
       <Preloader onReveal={() => setLoaded(true)} />
       <Cursor />
+      <SnapsViewer images={site.gallery} open={snapsOpen} onClose={() => setSnapsOpen(false)} />
       <div className="grain" aria-hidden="true" />
 
       {/* ── Header ── */}
@@ -582,6 +571,20 @@ export default function Portfolio() {
                 </div>
               </a>
             ))}
+            {/* Phones only: Selected Snaps opens as a gallery instead of its own slide */}
+            <button type="button" className="snaps-open" onClick={() => setSnapsOpen(true)}>
+              <span className="snaps-open-thumbs" aria-hidden="true">
+                {site.gallery.slice(0, 3).map((src) => (
+                  <span key={src}>
+                    <Image src={src} alt="" fill sizes="64px" />
+                  </span>
+                ))}
+              </span>
+              <span className="snaps-open-text">
+                See some snaps <small>({pad(site.gallery.length)} shots)</small>
+              </span>
+              <Arrow />
+            </button>
           </section>
 
           {/* 03 — Selected snaps (scrolling gallery) */}

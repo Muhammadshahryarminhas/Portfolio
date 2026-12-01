@@ -1572,7 +1572,162 @@ button:hover .roll::after {
 /* ═══════════════════════════════════════════════════════════
    Mobile — vertical flow, curves on the bottom edge
    ═══════════════════════════════════════════════════════════ */
+
+/* ── Phone: "See some snaps" button + gallery screen ── */
+.snaps-open {
+  display: none;
+}
+.snaps-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  background: #10131c;
+  color: #eef0f6;
+  animation: sv-in 0.6s var(--ease);
+}
+.sv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pad);
+}
+.sv-title {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.sv-title .serif {
+  letter-spacing: -0.02em;
+}
+.sv-title sup {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--mint);
+}
+.sv-close {
+  font-size: 24px;
+  font-weight: 300;
+}
+.sv-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Explicit 4:3 rows: thumbs hold only absolutely placed images, so they have no natural height */
+  grid-auto-rows: calc((100vw - 2 * var(--pad) - 8px) / 2 * 0.75);
+  align-content: start;
+  gap: 8px;
+  padding: 0 var(--pad) calc(var(--pad) + 20px);
+  -webkit-overflow-scrolling: touch;
+}
+.sv-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: sv-thumb 0.7s var(--ease) both;
+  animation-delay: calc(var(--i) * 0.035s);
+}
+/* Padding sets the 4:3 height, so the grid row knows how tall each thumb is */
+.sv-thumb::before {
+  content: "";
+  display: block;
+  padding-top: 75%;
+}
+.sv-thumb img {
+  object-fit: cover;
+}
+.sv-full {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: var(--pad);
+  background: rgba(5, 5, 5, 0.96);
+  animation: sv-in 0.35s ease;
+}
+.sv-full-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  animation: sv-pop 0.5s var(--ease);
+}
+.sv-full-img img {
+  object-fit: contain;
+  border-radius: 12px;
+}
+.sv-full-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.sv-full-bar .circle {
+  font-size: 18px;
+}
+@keyframes sv-in {
+  from { opacity: 0; }
+}
+@keyframes sv-thumb {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+}
+@keyframes sv-pop {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
 @media (max-width: 899px) {
+  /* Snaps live in a gallery screen on phones (the pinned slide was too heavy) */
+  #snaps {
+    display: none;
+  }
+  .snaps-open {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 18px 14px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 17px;
+    text-align: left;
+  }
+  .snaps-open .arrow {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+  }
+  .snaps-open-thumbs {
+    display: flex;
+  }
+  .snaps-open-thumbs span {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    margin-right: -14px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+  .snaps-open-thumbs img {
+    object-fit: cover;
+  }
+  .snaps-open-text {
+    margin-left: 14px;
+  }
+  .snaps-open-text small {
+    font-size: 13px;
+    color: var(--muted);
+  }
   /* The animated full-screen noise is costly on phones */
   .grain {
     display: none;
