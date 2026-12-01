@@ -1607,10 +1607,6 @@ button:hover .roll::after {
   letter-spacing: 0;
   color: var(--mint);
 }
-.sv-close {
-  font-size: 24px;
-  font-weight: 300;
-}
 .sv-grid {
   flex: 1;
   overflow-y: auto;
@@ -1642,6 +1638,35 @@ button:hover .roll::after {
 .sv-thumb img {
   object-fit: cover;
 }
+/* Icons8 icons used as masks, so they take the text colour */
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-close {
+  --icon: url("/icons/close.png");
+  width: 18px;
+  height: 18px;
+}
+.icon-chevron {
+  --icon: url("/icons/chevron-left.png");
+  margin-right: 2px; /* optical centring: the chevron's weight sits on its point */
+}
+.icon-chevron.is-next {
+  transform: scaleX(-1);
+  margin: 0 0 0 2px;
+}
+.sv-close,
+.sv-full-bar .circle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
 .sv-full {
   position: fixed;
   inset: 0;
@@ -1649,18 +1674,44 @@ button:hover .roll::after {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
-  padding: var(--pad);
-  background: rgba(5, 5, 5, 0.96);
+  gap: 24px;
+  padding: var(--pad) 0;
+  background: rgba(5, 5, 5, 0.97);
   animation: sv-in 0.35s ease;
 }
-.sv-full-img {
+.sv-full-close {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+}
+.sv-stage {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.sv-track {
+  display: flex;
+  transition: transform 0.6s var(--ease);
+}
+.sv-track.is-dragging {
+  transition: none;
+}
+.sv-slide {
+  flex: 0 0 100%;
+  padding: 0 var(--pad);
+  opacity: 0.35;
+  transform: scale(0.9);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.sv-slide.is-active {
+  opacity: 1;
+  transform: none;
+}
+.sv-slide-img {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  animation: sv-pop 0.5s var(--ease);
 }
-.sv-full-img img {
+.sv-slide-img img {
   object-fit: contain;
   border-radius: 12px;
 }
@@ -1668,12 +1719,10 @@ button:hover .roll::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0 var(--pad);
   font-size: 13px;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
-}
-.sv-full-bar .circle {
-  font-size: 18px;
 }
 @keyframes sv-in {
   from { opacity: 0; }
@@ -1941,7 +1990,11 @@ button:hover .roll::after {
     font-size: 22vw;
   }
   .marquee-loop {
-    animation-duration: 16s;
+    animation-duration: 40s;
+  }
+  /* Portrait stays in colour on phones (no hover to reveal it) */
+  .portrait-img {
+    filter: none;
   }
 
   .about-statement {

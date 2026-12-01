@@ -14,7 +14,9 @@ export default function SnapsViewer({
   onClose: () => void;
 }) {
   const [active, setActive] = useState<number | null>(null);
+  const [drag, setDrag] = useState(0); // finger offset in px while swiping
   const touchX = useRef<number | null>(null);
+  const moved = useRef(false);
 
   const go = (dir: number) =>
     setActive((i) => (i === null ? i : (i + dir + images.length) % images.length));
@@ -43,7 +45,7 @@ export default function SnapsViewer({
           Selected <span className="serif">Snaps</span> <sup>({String(images.length).padStart(2, "0")})</sup>
         </p>
         <button type="button" className="circle sv-close" onClick={onClose} aria-label="Close gallery">
-          ×
+          <i className="icon icon-close" aria-hidden="true" />
         </button>
       </header>
 
@@ -63,29 +65,52 @@ export default function SnapsViewer({
       </div>
 
       {active !== null && (
-        <div
-          className="sv-full"
-          onClick={() => setActive(null)}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchX.current;
-            touchX.current = null;
-            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-          }}
-        >
-          <div className="sv-full-img" key={active}>
-            <Image src={images[active]} alt={`Project snap ${active + 1}`} fill sizes="100vw" priority />
+        <div className="sv-full">
+          <button type="button" className="circle sv-close sv-full-close" onClick={() => setActive(null)} aria-label="Back to all snaps">
+            <i className="icon icon-close" aria-hidden="true" />
+          </button>
+          <div
+            className="sv-stage"
+            onTouchStart={(e) => {
+              touchX.current = e.touches[0].clientX;
+              moved.current = false;
+            }}
+            onTouchMove={(e) => {
+              if (touchX.current === null) return;
+              const dx = e.touches[0].clientX - touchX.current;
+              if (Math.abs(dx) > 6) moved.current = true;
+              setDrag(dx);
+            }}
+            onTouchEnd={() => {
+              if (touchX.current === null) return;
+              touchX.current = null;
+              if (Math.abs(drag) > 50) go(drag < 0 ? 1 : -1);
+              setDrag(0);
+            }}
+          >
+            {/* All shots sit in one row; the row slides so the current one is centred */}
+            <div
+              className={`sv-track ${drag ? "is-dragging" : ""}`}
+              style={{ transform: `translateX(calc(${-active * 100}% + ${drag}px))` }}
+            >
+              {images.map((src, i) => (
+                <div key={src} className={`sv-slide ${i === active ? "is-active" : ""}`} aria-hidden={i !== active}>
+                  <div className="sv-slide-img">
+                    <Image src={src} alt={`Project snap ${i + 1}`} fill sizes="100vw" priority={Math.abs(i - active) <= 1} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="sv-full-bar" onClick={(e) => e.stopPropagation()}>
+          <div className="sv-full-bar">
             <button type="button" className="circle" onClick={() => go(-1)} aria-label="Previous snap">
-              ←
+              <i className="icon icon-chevron" aria-hidden="true" />
             </button>
             <span>
               {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
             <button type="button" className="circle" onClick={() => go(1)} aria-label="Next snap">
-              →
+              <i className="icon icon-chevron is-next" aria-hidden="true" />
             </button>
           </div>
         </div>
