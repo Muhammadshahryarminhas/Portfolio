@@ -12,6 +12,8 @@ import Cursor from "./Cursor";
 import Chat from "./Chat";
 import SnapsGallery from "./SnapsGallery";
 import SnapsViewer from "./SnapsViewer";
+import { usePricingOpen } from "@/lib/pricing-lock";
+import { isPricingOpen, pricingOpensLabel } from "@/lib/pricing-time";
 import { reviews } from "@/lib/knowledge/reviews";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +32,15 @@ const SECTIONS = [
 const MENU = SECTIONS.filter((s) => s.id !== "intro" && s.id !== "snaps");
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+function LockIcon() {
+  return (
+    <svg className="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -136,6 +147,8 @@ export default function Portfolio() {
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [snapsOpen, setSnapsOpen] = useState(false);
+  const pricingOpen = usePricingOpen();
+  const opensOn = pricingOpensLabel();
   const [chatStarted, setChatStarted] = useState(false);
 
   /* ── Smooth scroll ─────────────────────────────────────────── */
@@ -388,7 +401,7 @@ export default function Portfolio() {
       const id = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
       if (!id) return;
       if (id === "pricing") {
-        window.location.href = "/pricing";
+        if (isPricingOpen()) window.location.href = "/pricing"; // locked until launch: stay on the home page
         return;
       }
       const target = id === "index" || id === "home" ? "intro" : id;
@@ -471,11 +484,19 @@ export default function Portfolio() {
             </li>
           ))}
           <li style={{ "--i": MENU.length } as React.CSSProperties}>
-            <a href="/pricing" tabIndex={menuOpen ? 0 : -1}>
-              <span className="menu-idx">{pad(MENU.length + 1)}</span>
-              <span className="menu-label">Pricing</span>
-              <Arrow className="menu-arrow" />
-            </a>
+            {pricingOpen ? (
+              <a href="/pricing" tabIndex={menuOpen ? 0 : -1}>
+                <span className="menu-idx">{pad(MENU.length + 1)}</span>
+                <span className="menu-label">Pricing</span>
+                <Arrow className="menu-arrow" />
+              </a>
+            ) : (
+              <span className="menu-locked" aria-disabled="true" title={`Opens ${opensOn}`}>
+                <span className="menu-idx">{pad(MENU.length + 1)}</span>
+                <span className="menu-label">Pricing</span>
+                <LockIcon />
+              </span>
+            )}
           </li>
         </ul>
         <div className="menu-foot">
@@ -712,9 +733,15 @@ export default function Portfolio() {
               <p className="reviews-cta-title" data-reveal="fade">
                 Ready to <em className="serif">start?</em>
               </p>
-              <a href="/pricing" className="pill pill--dark" data-cursor="Plans">
-                See pricing <Arrow />
-              </a>
+              {pricingOpen ? (
+                <a href="/pricing" className="pill pill--dark" data-cursor="Plans">
+                  See pricing <Arrow />
+                </a>
+              ) : (
+                <span className="pill pill--dark is-locked" aria-disabled="true" title={`Opens ${opensOn}`}>
+                  See pricing <LockIcon />
+                </span>
+              )}
               <button className="pill" onClick={() => goTo("contact")}>
                 Ask me anything <Arrow />
               </button>
@@ -776,9 +803,15 @@ export default function Portfolio() {
             </h2>
 
             <div className="contact-cta">
-              <a className="pill pill--small" href="/pricing">
-                See pricing <Arrow />
-              </a>
+              {pricingOpen ? (
+                <a className="pill pill--small" href="/pricing">
+                  See pricing <Arrow />
+                </a>
+              ) : (
+                <span className="pill pill--small is-locked" aria-disabled="true" title={`Opens ${opensOn}`}>
+                  See pricing <LockIcon />
+                </span>
+              )}
             </div>
 
             <Chat onStart={() => setChatStarted(true)} />

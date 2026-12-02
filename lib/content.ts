@@ -100,6 +100,10 @@ export const site = {
   ),
 
   // Shown on /pricing
+  // Pricing stays locked (buttons, menu and /pricing page) until this moment, then opens by itself.
+  // Saturday 5 December 2026, 12:00 AM Pakistan time.
+  pricingOpensAt: "2026-12-05T00:00:00+05:00",
+
   pricing: [
     {
       name: "Launch-Ready MVP",

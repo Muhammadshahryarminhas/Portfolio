@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/content";
+import { notFound } from "next/navigation";
+import { isPricingOpen } from "@/lib/pricing-time";
 import "./pricing.css";
+
+// Re-check the launch time every minute, so the page unlocks by itself (see site.pricingOpensAt)
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: `Pricing - ${site.first} ${site.last}`,
@@ -32,6 +37,8 @@ function Arrow({ className = "" }: { className?: string }) {
 }
 
 export default function PricingPage() {
+  // Until the launch time the page simply doesn't exist (404); it opens by itself afterwards
+  if (!isPricingOpen()) notFound();
   const mail = (plan: string) =>
     `mailto:${site.email}?subject=${encodeURIComponent(`${plan} — let's talk`)}`;
 

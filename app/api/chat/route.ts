@@ -2,6 +2,13 @@ import { GoogleGenerativeAI, SchemaType, type FunctionDeclaration, type Part } f
 import { chatSystemPrompt } from "@/lib/knowledge/chat/prompt";
 import { findFaqMatch } from "@/lib/knowledge/chat/data";
 import { personalityRules, sleepyLine } from "@/lib/knowledge/chat/personality";
+import { isPricingOpen, pricingOpensLabel } from "@/lib/pricing-time";
+
+// While the /pricing page is locked, the chat shouldn't send people there
+const pricingNote = () =>
+  isPricingOpen()
+    ? ""
+    : `\n\n# Pricing page\nThe /pricing page opens on ${pricingOpensLabel()}. Until then don't link to it. If someone asks about cost, give a short summary of the plans here and offer a free 30-minute call.`;
 import { CAL_LINK, bookMeeting, calendarLines, checkAvailability, findNextAvailable, safeTimeZone } from "@/lib/booking";
 
 export const runtime = "nodejs";
@@ -147,7 +154,7 @@ export async function POST(req: Request) {
       try {
         const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({
           model: MODEL,
-          systemInstruction: chatSystemPrompt + personalityRules(tz, last.content) + bookingContext(tz),
+          systemInstruction: chatSystemPrompt + personalityRules(tz, last.content) + bookingContext(tz) + pricingNote(),
           tools: [{ functionDeclarations: tools }],
         });
         const chat = model.startChat({
